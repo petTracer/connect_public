@@ -1,0 +1,16 @@
+# gitleaks – Prüfung auf Zugangsdaten im Repository
+# Standardregeln gelten vollständig; hier stehen nur bewusste Ausnahmen.
+
+[extend]
+useDefault = true
+
+# beta.json enthält SHA-256-Werte der Testbereich-Passwörter. Die liegen
+# absichtlich öffentlich, die App prüft dagegen. Ausgenommen ist nur genau
+# diese Zeilenform – alles andere in beta.json wird weiter geprüft.
+[[allowlists]]
+description = "Passwort-Hashes für den Testbereich"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = [
+  '''^\s*"passwordSha256"\s*:\s*"[0-9a-f]{64}",?\s*$''',
+]
